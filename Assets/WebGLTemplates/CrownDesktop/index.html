@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crown of Feathers</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="TemplateData/style.css">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="unity-canvas" width="{{{ WIDTH }}}" height="{{{ HEIGHT }}}" tabindex="-1" inert
+      aria-label="Crown of Feathers game"></canvas>
+    <div id="gate">
+      <p id="status" role="status">Loading Crown of Feathers…</p>
+      <button id="play" type="button" hidden>Play</button>
+    </div>
+  </main>
+  <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const gate = document.querySelector("#gate");
+    const status = document.querySelector("#status");
+    const play = document.querySelector("#play");
+    const focusGame = () => canvas.focus({ preventScroll: true });
+    canvas.addEventListener("pointerdown", focusGame);
+
+    createUnityInstance(canvas, {
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      devicePixelRatio: 1
+    }, progress => {
+      status.textContent = `Loading Crown of Feathers… ${Math.floor(progress * 100)}%`;
+    }).then(game => {
+      status.textContent = "Desktop keyboard game";
+      play.hidden = false;
+      play.addEventListener("click", () => {
+        game.SendMessage("Stage Audio", "EnableBrowserAudio");
+        gate.hidden = true;
+        canvas.inert = false;
+        canvas.tabIndex = 0;
+        focusGame();
+      }, { once: true });
+    }).catch(error => {
+      status.textContent = "Crown of Feathers could not load. Reload the page to retry.";
+      console.error(error);
+    });
+  </script>
+</body>
+</html>

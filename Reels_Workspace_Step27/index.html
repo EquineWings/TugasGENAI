@@ -1,0 +1,48 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Crown of Feathers — Gameplay Trailer v2</title>
+  <script src="assets/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #211c32; color: #fff1d1; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    .footage, .end { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .footage { object-fit: contain; }
+    .chapter-host { position: absolute; top: 575px; left: 1115px; z-index: 1; }
+.end-host { position: absolute; inset: 0; }
+  </style>
+</head>
+<body>
+  <main id="root" data-composition-id="main" data-start="0" data-duration="55" data-width="1920" data-height="1080" data-fps="60">
+      <video id="cold-open" class="clip footage" data-start="0" data-duration="4" data-track-index="0" data-track-kind="video" src="assets/clips/cold-open.mp4" muted playsinline></video>
+      <video id="frozen-waves" class="clip footage" data-start="4" data-duration="3.25" data-track-index="0" data-track-kind="video" src="assets/clips/frozen-waves.mp4" muted playsinline></video>
+      <video id="frozen-crossing" class="clip footage" data-start="7.25" data-duration="3" data-track-index="0" data-track-kind="video" src="assets/clips/frozen-crossing.mp4" muted playsinline></video>
+      <video id="frozen-graze" class="clip footage" data-start="10.25" data-duration="2.75" data-track-index="0" data-track-kind="video" src="assets/clips/frozen-graze.mp4" muted playsinline></video>
+      <video id="hime-intro" class="clip footage" data-start="13" data-duration="1.5" data-track-index="0" data-track-kind="video" src="assets/clips/hime-intro.mp4" muted playsinline></video>
+      <video id="emerald-waltz" class="clip footage" data-start="14.5" data-duration="4" data-track-index="0" data-track-kind="video" src="assets/clips/emerald-waltz.mp4" muted playsinline></video>
+      <video id="thousand-feathers" class="clip footage" data-start="18.5" data-duration="3.5" data-track-index="0" data-track-kind="video" src="assets/clips/thousand-feathers.mp4" muted playsinline></video>
+      <video id="clock-bridge" class="clip footage" data-start="22" data-duration="4" data-track-index="0" data-track-kind="video" src="assets/clips/clock-bridge.mp4" muted playsinline></video>
+      <video id="clockwork-waves" class="clip footage" data-start="26" data-duration="3.5" data-track-index="0" data-track-kind="video" src="assets/clips/clockwork-waves.mp4" muted playsinline></video>
+      <video id="clockwork-sweep" class="clip footage" data-start="29.5" data-duration="3.75" data-track-index="0" data-track-kind="video" src="assets/clips/clockwork-sweep.mp4" muted playsinline></video>
+      <video id="clockwork-crossfire" class="clip footage" data-start="33.25" data-duration="3.75" data-track-index="0" data-track-kind="video" src="assets/clips/clockwork-crossfire.mp4" muted playsinline></video>
+      <video id="mina-intro" class="clip footage" data-start="37" data-duration="1.5" data-track-index="0" data-track-kind="video" src="assets/clips/mina-intro.mp4" muted playsinline></video>
+      <video id="mina-hourglass" class="clip footage" data-start="38.5" data-duration="3" data-track-index="0" data-track-kind="video" src="assets/clips/mina-hourglass.mp4" muted playsinline></video>
+      <video id="mina-thirteenth-hour" class="clip footage" data-start="41.5" data-duration="4.5" data-track-index="0" data-track-kind="video" src="assets/clips/mina-thirteenth-hour.mp4" muted playsinline></video>
+      <video id="climax-spear" class="clip footage" data-start="46" data-duration="1.5" data-track-index="0" data-track-kind="video" src="assets/clips/climax-spear.mp4" muted playsinline></video>
+      <video id="climax-clock" class="clip footage" data-start="47.5" data-duration="1.8" data-track-index="0" data-track-kind="video" src="assets/clips/climax-clock.mp4" muted playsinline></video>
+      <video id="climax-thread" class="clip footage" data-start="49.3" data-duration="1.7" data-track-index="0" data-track-kind="video" src="assets/clips/climax-thread.mp4" muted playsinline></video>
+      <div id="stage-two-title" class="clip chapter-host" data-composition-id="stage-two-title" data-composition-src="compositions/stage-two-title.html" data-start="22" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="565" data-height="200"></div>
+      <div id="end-card" class="clip end-host" data-composition-id="end-card" data-composition-src="compositions/end-card.html" data-start="51" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="ost" class="clip" data-start="0" data-duration="55" data-track-index="2" data-volume="0.88" src="assets/thirteenth-hour.wav"></audio>
+      <audio id="spell-cue" class="clip" data-start="47.5" data-duration="0.6" data-track-index="3" data-volume="0.32" src="assets/spell.wav"></audio>
+  </main>
+  <script>
+    const timeline = gsap.timeline({ paused: true });
+    timeline.set({}, {}, 55);
+    window.__timelines = { main: timeline };
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,53 @@
+:root {
+  color-scheme: dark;
+  background: #2e222f;
+  color: #c7dcd0;
+  font: 16px system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: min(100vw, 177.7778vh);
+  width: min(100vw, 177.7778dvh);
+  aspect-ratio: 16 / 9;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  image-rendering: pixelated;
+  background: #2e222f;
+}
+
+#gate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: rgb(46 34 47 / 92%);
+}
+
+#gate[hidden] {
+  display: none;
+}
+
+button {
+  border: 1px solid #fbb954;
+  padding: .55em 1.65em;
+  background: #3e3546;
+  color: #fbb954;
+  font: inherit;
+  cursor: pointer;
+}
